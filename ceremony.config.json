@@ -1,0 +1,39 @@
+{
+  "title": "Srujan 2026",
+  "tagline": "Annual Technical Innovation & Problem-Solving Conclave",
+  "theme": "stark",
+  "pageSize": 4,
+  "pageSeconds": 12,
+  "statements": [
+    {
+      "track": "T1 · AI",
+      "title": "AI-01 · Campus Resource Copilot",
+      "body": "Build an assistant that helps students locate lab availability, faculty office hours, and equipment booking windows using verified campus schedules."
+    },
+    {
+      "track": "T2 · IoT",
+      "title": "IoT-01 · Smart Classroom Energy Monitor",
+      "body": "Design a low-cost sensor node and dashboard to detect unoccupied rooms with active HVAC or lighting and alert facility teams."
+    },
+    {
+      "track": "T3 · Sustainability",
+      "title": "SUS-01 · Campus Waste & Compost Tracker",
+      "body": "Create a real-time weighing and segregation log for hostel dining halls to reduce daily food waste and track compost output."
+    },
+    {
+      "track": "T1 · AI",
+      "title": "AI-02 · Multilingual Lecture Summarizer",
+      "body": "Transcribe technical seminars and generate concise bilingual study notes with timestamped key formulas and references."
+    },
+    {
+      "track": "T2 · IoT",
+      "title": "IoT-02 · Lab Safety & Air Quality Sentinel",
+      "body": "Monitor particulate matter, VOC levels, and temperature thresholds in chemistry and fabrication labs with instant threshold alerts."
+    },
+    {
+      "track": "T3 · Sustainability",
+      "title": "SUS-02 · Rainwater Harvesting Telemetry",
+      "body": "Track rooftop catchment tank levels, filtration status, and daily non-potable water reuse across campus buildings."
+    }
+  ]
+}

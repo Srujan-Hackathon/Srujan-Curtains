@@ -1,0 +1,318 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --font-hanken: "Hanken Grotesk";
+  --font-space-grotesk: "Space Grotesk";
+  --font-yatra: "Yatra One";
+
+  /* Core Srujan 2026 Palette (global.css.md) */
+  --jade-50: #ecfdf5;
+  --jade-100: #d0fae5;
+  --jade-200: #a4f4cf;
+  --jade-300: #5ee9b5;
+  --jade-400: #00d294;
+  --jade-500: #00bb7f;
+  --jade-600: #009767;
+  --jade-700: #007956;
+  --jade-800: #005f46;
+  --jade-900: #004e3b;
+
+  --clay-50: #fff7ed;
+  --clay-200: #ffd7a8;
+  --clay-500: #fe6e00;
+  --clay-600: #f05100;
+  --clay-700: #c53c00;
+  --clay-900: #7e2a0c;
+
+  --warning-50: #fffbeb;
+  --warning-200: #fee685;
+  --warning-500: #f99c00;
+  --warning-600: #dd7400;
+  --warning-800: #953d00;
+
+  --danger-50: #fef2f2;
+  --danger-200: #ffcaca;
+  --danger-500: #fb2c36;
+  --danger-700: #bf000f;
+
+  --success-50: #f0fdf4;
+  --success-400: #05df72;
+  --success-500: #00c758;
+  --success-700: #008138;
+
+  /* Track Tint Surfaces */
+  --track-ai-bg: #ecfdf5;
+  --track-ai-border: #a4f4cf;
+  --track-ai-border-hover: #5ee9b5;
+  --track-ai-text: #005f46;
+  --track-ai-accent: #009767;
+
+  --track-iot-bg: #f0f9ff;
+  --track-iot-border: #b8e6fe;
+  --track-iot-border-hover: #77d4ff;
+  --track-iot-text: #005986;
+  --track-iot-accent: #0084cc;
+
+  --track-sus-bg: #f0fdfa;
+  --track-sus-border: #96f7e4;
+  --track-sus-border-hover: #46ecd5;
+  --track-sus-text: #005f5a;
+  --track-sus-accent: #009588;
+
+  /* Light-First Event Stage Semantic Tokens */
+  --background: #ffffff;
+  --foreground: #0f172b;
+  --surface-alt: #f8fafc;
+  --surface-grid: #f1f5f9;
+  --card: #ffffff;
+  --card-foreground: #0f172b;
+  --popover: #ffffff;
+  --popover-foreground: #0f172b;
+  --primary: #009767;
+  --primary-foreground: #ffffff;
+  --secondary: #f8fafc;
+  --secondary-foreground: #314158;
+  --muted: #f1f5f9;
+  --muted-foreground: #45556c;
+  --muted-subtle: #62748e;
+  --accent: #ecfdf5;
+  --accent-foreground: #005f46;
+  --destructive: #bf000f;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --border-hover: #cad5e2;
+  --input: #e2e8f0;
+  --ring: #009767;
+  --radius: 0.75rem;
+
+  /* Pitch-Black Phone Remote Tokens (sourced from global.css.md) */
+  --remote-bg: #000000;
+  --remote-surface: #0f172b;
+  --remote-surface-hover: #1d293d;
+  --remote-border: #1d293d;
+  --remote-fg: #ffffff;
+  --remote-muted: #90a1b9;
+  --remote-btn-curtains-bg: #007956;
+  --remote-btn-curtains-hover: #005f46;
+  --remote-btn-curtains-fg: #ffffff;
+  --remote-btn-problems-bg: #ffffff;
+  --remote-btn-problems-hover: #f1f5f9;
+  --remote-btn-problems-fg: #0f172b;
+  --remote-ring: #00d294;
+
+  /* Theater Curtain Palette Tokens (stark default) */
+  --curtain-bg: #0a0a0b;
+  --curtain-surface: #121214;
+  --curtain-border: #26262b;
+  --curtain-fg: #f4f4f5;
+  --curtain-muted: #8a8a93;
+  --curtain-primary: #d4202a;
+  --curtain-primary-deep: #6b0f14;
+  --curtain-primary-text: #ff4d55;
+  --curtain-metal: #f0b23a;
+  --curtain-glow: #d4202a;
+}
+
+[data-theme="doom"] {
+  --curtain-bg: #070a08;
+  --curtain-surface: #0f1411;
+  --curtain-border: #1f2a23;
+  --curtain-fg: #f1f5f2;
+  --curtain-muted: #8a978f;
+  --curtain-primary: #1b7f45;
+  --curtain-primary-deep: #0b3b20;
+  --curtain-primary-text: #4ade80;
+  --curtain-metal: #c9ccd1;
+  --curtain-glow: #4ade80;
+}
+
+@theme inline {
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-devanagari: var(--font-yatra), serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-grid: var(--surface-grid);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted-subtle: var(--muted-subtle);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-jade-50: var(--jade-50);
+  --color-jade-100: var(--jade-100);
+  --color-jade-200: var(--jade-200);
+  --color-jade-300: var(--jade-300);
+  --color-jade-400: var(--jade-400);
+  --color-jade-500: var(--jade-500);
+  --color-jade-600: var(--jade-600);
+  --color-jade-700: var(--jade-700);
+  --color-jade-800: var(--jade-800);
+  --color-jade-900: var(--jade-900);
+
+  --color-clay-50: var(--clay-50);
+  --color-clay-200: var(--clay-200);
+  --color-clay-500: var(--clay-500);
+  --color-clay-600: var(--clay-600);
+  --color-clay-700: var(--clay-700);
+  --color-clay-900: var(--clay-900);
+
+  --color-warning-50: var(--warning-50);
+  --color-warning-200: var(--warning-200);
+  --color-warning-500: var(--warning-500);
+  --color-warning-600: var(--warning-600);
+  --color-warning-800: var(--warning-800);
+
+  --color-danger-50: var(--danger-50);
+  --color-danger-200: var(--danger-200);
+  --color-danger-500: var(--danger-500);
+  --color-danger-700: var(--danger-700);
+
+  --color-success-50: var(--success-50);
+  --color-success-400: var(--success-400);
+  --color-success-500: var(--success-500);
+  --color-success-700: var(--success-700);
+
+  --color-track-ai-bg: var(--track-ai-bg);
+  --color-track-ai-border: var(--track-ai-border);
+  --color-track-ai-border-hover: var(--track-ai-border-hover);
+  --color-track-ai-text: var(--track-ai-text);
+  --color-track-ai-accent: var(--track-ai-accent);
+
+  --color-track-iot-bg: var(--track-iot-bg);
+  --color-track-iot-border: var(--track-iot-border);
+  --color-track-iot-border-hover: var(--track-iot-border-hover);
+  --color-track-iot-text: var(--track-iot-text);
+  --color-track-iot-accent: var(--track-iot-accent);
+
+  --color-track-sus-bg: var(--track-sus-bg);
+  --color-track-sus-border: var(--track-sus-border);
+  --color-track-sus-border-hover: var(--track-sus-border-hover);
+  --color-track-sus-text: var(--track-sus-text);
+  --color-track-sus-accent: var(--track-sus-accent);
+
+  --color-remote-bg: var(--remote-bg);
+  --color-remote-surface: var(--remote-surface);
+  --color-remote-surface-hover: var(--remote-surface-hover);
+  --color-remote-border: var(--remote-border);
+  --color-remote-fg: var(--remote-fg);
+  --color-remote-muted: var(--remote-muted);
+  --color-remote-btn-curtains: var(--remote-btn-curtains-bg);
+  --color-remote-btn-curtains-hover: var(--remote-btn-curtains-hover);
+  --color-remote-btn-curtains-fg: var(--remote-btn-curtains-fg);
+  --color-remote-btn-problems: var(--remote-btn-problems-bg);
+  --color-remote-btn-problems-hover: var(--remote-btn-problems-hover);
+  --color-remote-btn-problems-fg: var(--remote-btn-problems-fg);
+  --color-remote-ring: var(--remote-ring);
+
+  --color-curtain-bg: var(--curtain-bg);
+  --color-curtain-surface: var(--curtain-surface);
+  --color-curtain-border: var(--curtain-border);
+  --color-curtain-fg: var(--curtain-fg);
+  --color-curtain-muted: var(--curtain-muted);
+  --color-curtain-primary: var(--curtain-primary);
+  --color-curtain-primary-deep: var(--curtain-primary-deep);
+  --color-curtain-primary-text: var(--curtain-primary-text);
+  --color-curtain-metal: var(--curtain-metal);
+  --color-curtain-glow: var(--curtain-glow);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--muted-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--jade-100);
+    color: var(--jade-900);
+  }
+}
+
+.hero-grid {
+  background-color: var(--background);
+  background-image:
+    linear-gradient(to right, var(--surface-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--surface-grid) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+}
+
+.curtain-fallback {
+  background-color: var(--curtain-primary-deep);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      var(--curtain-primary-deep) 0%,
+      var(--curtain-primary) 5%,
+      var(--curtain-bg) 9%,
+      var(--curtain-primary) 13%,
+      var(--curtain-primary-deep) 16%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      var(--curtain-bg) 100%
+    );
+  background-blend-mode: normal, multiply;
+}
+
+.curtain-overlay-root {
+  opacity: var(--curtain-v, 1);
+}
+
+.curtain-panel-left {
+  transform: translate3d(calc(var(--curtain-p, 0) * -72%), 0, 0)
+    scaleX(calc(1 - var(--curtain-p, 0) * 0.68));
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.curtain-panel-right {
+  transform: translate3d(calc(var(--curtain-p, 0) * 72%), 0, 0)
+    scaleX(calc(1 - var(--curtain-p, 0) * 0.68));
+  transform-origin: right center;
+  will-change: transform;
+}
+
+.curtain-stage-backdrop {
+  opacity: calc(1 - var(--curtain-p, 0));
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain-overlay-root {
+    transition: opacity 600ms cubic-bezier(0, 0, 0.2, 1);
+  }
+  .curtain-panel-left,
+  .curtain-panel-right {
+    transition: transform 600ms cubic-bezier(0, 0, 0.2, 1);
+  }
+  .curtain-stage-backdrop {
+    transition: opacity 600ms cubic-bezier(0, 0, 0.2, 1);
+  }
+}
