@@ -1,27 +1,35 @@
-import { Component, Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
-import { WifiOff, Zap } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { useCeremony } from '@/lib/socket';
-import { cn } from '@/lib/utils';
-import { ThemeSchema, type Phase } from '@shared/protocol';
-import { Curtain2D } from './Curtain2D';
-import { StatementsOverlay } from './StatementsOverlay';
-import { TitleReveal } from './TitleReveal';
+import {
+  Component,
+  Suspense,
+  lazy,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
+import { WifiOff, Zap } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { useCeremony } from "@/lib/socket";
+import { cn } from "@/lib/utils";
+import { ThemeSchema, type Phase } from "@shared/protocol";
+import { Curtain2D } from "./Curtain2D";
+import { StatementsOverlay } from "./StatementsOverlay";
+import { TitleReveal } from "./TitleReveal";
 
 const CurtainScene3D = lazy(() =>
-  import('./CurtainScene3D').then((m) => ({ default: m.CurtainScene3D })),
+  import("./CurtainScene3D").then((m) => ({ default: m.CurtainScene3D })),
 );
 
-const DEFAULT_TITLE = 'Srujan 2026';
-const DEFAULT_TAGLINE = 'Annual Technical Innovation & Problem-Solving Conclave';
+const DEFAULT_TITLE = "Srujan 2026";
+const DEFAULT_TAGLINE =
+  "Annual Technical Innovation & Problem-Solving Conclave";
 
 function webglSupported(): boolean {
-  if (typeof window === 'undefined') {
+  if (typeof window === "undefined") {
     return false;
   }
   try {
-    const canvas = document.createElement('canvas');
-    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
     return Boolean(gl);
   } catch {
     return false;
@@ -65,44 +73,46 @@ export function Stage() {
     visibility,
     applyLocalOverride,
     isLocalOverride,
-  } = useCeremony({ role: 'stage' });
+  } = useCeremony({ role: "stage" });
 
   const [cursorHidden, setCursorHidden] = useState(false);
   const [dismissedAtSeq, setDismissedAtSeq] = useState<number | null>(null);
   const [webglFailed, setWebglFailed] = useState(false);
 
   const [is2DQueryMode] = useState(() =>
-    typeof window !== 'undefined'
-      ? new URLSearchParams(window.location.search).get('mode') === '2d'
+    typeof window !== "undefined"
+      ? new URLSearchParams(window.location.search).get("mode") === "2d"
       : false,
   );
   const [hasWebGL] = useState(() => webglSupported());
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
-    typeof window !== 'undefined'
-      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    typeof window !== "undefined"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
       : false,
   );
 
   // Listen to prefers-reduced-motion changes reactively
   useEffect(() => {
-    const mql = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onChange = (event: MediaQueryListEvent) => {
       setPrefersReducedMotion(event.matches);
     };
-    mql.addEventListener('change', onChange);
-    return () => mql.removeEventListener('change', onChange);
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
   }, []);
 
-  const phase: Phase = state?.phase ?? 'closed';
+  const phase: Phase = state?.phase ?? "closed";
   const currentSeq = state?.seq ?? -1;
-  const isClosedState = phase === 'closed' && !isLocalOverride && progress < 0.001;
+  const isClosedState =
+    phase === "closed" && !isLocalOverride && progress < 0.001;
   const showFullscreenHint = isClosedState && dismissedAtSeq !== currentSeq;
-  const use2DMode = is2DQueryMode || prefersReducedMotion || !hasWebGL || webglFailed;
+  const use2DMode =
+    is2DQueryMode || prefersReducedMotion || !hasWebGL || webglFailed;
 
   // Apply theme from URL override (?theme=...) or server state onto <html>
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const parsed = ThemeSchema.safeParse(params.get('theme'));
+    const parsed = ThemeSchema.safeParse(params.get("theme"));
     if (parsed.success) {
       document.documentElement.dataset.theme = parsed.data;
       return;
@@ -138,17 +148,17 @@ export function Stage() {
     };
 
     resetTimer();
-    window.addEventListener('mousemove', resetTimer, { passive: true });
-    window.addEventListener('mousedown', resetTimer, { passive: true });
-    window.addEventListener('touchstart', resetTimer, { passive: true });
+    window.addEventListener("mousemove", resetTimer, { passive: true });
+    window.addEventListener("mousedown", resetTimer, { passive: true });
+    window.addEventListener("touchstart", resetTimer, { passive: true });
 
     return () => {
       if (inactivityTimer !== undefined) {
         window.clearTimeout(inactivityTimer);
       }
-      window.removeEventListener('mousemove', resetTimer);
-      window.removeEventListener('mousedown', resetTimer);
-      window.removeEventListener('touchstart', resetTimer);
+      window.removeEventListener("mousemove", resetTimer);
+      window.removeEventListener("mousedown", resetTimer);
+      window.removeEventListener("touchstart", resetTimer);
     };
   }, []);
 
@@ -162,14 +172,14 @@ export function Stage() {
       const target = event.target as HTMLElement | null;
       if (
         target &&
-        (target.tagName === 'INPUT' ||
-          target.tagName === 'TEXTAREA' ||
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
           target.isContentEditable)
       ) {
         return;
       }
 
-      if (event.key === 'f' || event.key === 'F') {
+      if (event.key === "f" || event.key === "F") {
         event.preventDefault();
         if (document.fullscreenElement) {
           void document.exitFullscreen().catch(() => {});
@@ -180,8 +190,8 @@ export function Stage() {
       }
 
       if (
-        (event.key === ' ' || event.key === 'Enter') &&
-        (!state || state.phase === 'closed') &&
+        (event.key === " " || event.key === "Enter") &&
+        (!state || state.phase === "closed") &&
         !isLocalOverride
       ) {
         event.preventDefault();
@@ -189,19 +199,21 @@ export function Stage() {
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [applyLocalOverride, isLocalOverride, state]);
 
   const showReconnecting = !connected && hasConnectedOnce;
-  const fallbackCurtain = <Curtain2D progress={progress} visibility={visibility} phase={phase} />;
+  const fallbackCurtain = (
+    <Curtain2D progress={progress} visibility={visibility} phase={phase} />
+  );
 
   return (
     <div
       className={cn(
-        'relative min-h-dvh w-full overflow-hidden lg:h-dvh',
-        visibility > 0.001 && 'h-dvh',
-        cursorHidden && 'cursor-none',
+        "relative min-h-dvh w-full overflow-hidden lg:h-dvh",
+        visibility > 0.001 && "h-dvh",
+        cursorHidden && "cursor-none",
       )}
     >
       <TitleReveal
@@ -211,7 +223,7 @@ export function Stage() {
         progress={progress}
       />
 
-      {state?.phase === 'problems' ? (
+      {state?.phase === "problems" ? (
         <StatementsOverlay state={state} serverNow={serverNow} />
       ) : null}
 
@@ -235,9 +247,9 @@ export function Stage() {
           aria-live="polite"
           className="pointer-events-none fixed bottom-6 left-1/2 z-40 -translate-x-1/2"
         >
-          <span className="inline-block rounded-full border border-curtain-border bg-curtain-surface/90 px-4 py-1.5 font-mono text-xs tracking-widest text-curtain-fg uppercase shadow-md">
+          {/* <span className="inline-block rounded-full border border-curtain-border bg-curtain-surface/90 px-4 py-1.5 font-mono text-xs tracking-widest text-curtain-fg uppercase shadow-md">
             PRESS F FOR FULLSCREEN
-          </span>
+          </span> */}
         </div>
       ) : null}
 

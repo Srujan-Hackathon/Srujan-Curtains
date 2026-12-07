@@ -11,7 +11,7 @@ export const LABELS = {
     reconnecting: 'Reconnecting',
     localOverride: 'Local Override',
     webglFallbackNote: '2D stage mode active',
-    fullscreenHint: 'Press F for fullscreen',
+    // fullscreenHint: 'Press F for fullscreen',
     curtainReady: 'Curtains closed',
   },
   remote: {
