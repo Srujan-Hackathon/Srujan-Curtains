@@ -1,11 +1,22 @@
 import { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, Loader2, WifiOff } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Loader2, RotateCcw, WifiOff } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   totalStatementPages,
   type Action,
   type ActionErrorCode,
 } from '@shared/protocol';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Toaster } from '@/components/ui/sonner';
 import { LABELS } from '@/lib/labels';
@@ -128,6 +139,8 @@ export function Remote() {
     pendingAction === null &&
     phase === 'problems' &&
     totalPages > 1;
+  const restartDisabled =
+    !connected || pendingAction !== null || !phase || phase === 'closed';
 
   return (
     <div className="min-h-dvh bg-remote-bg text-remote-fg flex flex-col">
@@ -209,6 +222,45 @@ export function Remote() {
             )}
           </Button>
         </div>
+
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button
+              type="button"
+              disabled={restartDisabled}
+              aria-busy={pendingAction === 'reset' || undefined}
+              className="min-h-12 h-12 w-full rounded-xl border border-remote-border bg-remote-surface px-4 text-sm font-semibold text-remote-fg hover:bg-remote-surface-hover focus-visible:ring-2 focus-visible:ring-remote-ring focus-visible:ring-offset-2 focus-visible:ring-offset-remote-bg disabled:opacity-40 disabled:pointer-events-none"
+            >
+              {pendingAction === 'reset' ? (
+                <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+              ) : (
+                <RotateCcw className="size-4" aria-hidden="true" />
+              )}
+              <span>{LABELS.remote.restart.button}</span>
+            </Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent className="bg-remote-surface border-remote-border text-remote-fg">
+            <AlertDialogHeader>
+              <AlertDialogTitle className="font-display text-xl text-remote-fg">
+                {LABELS.remote.restart.title}
+              </AlertDialogTitle>
+              <AlertDialogDescription className="text-sm text-remote-muted">
+                {LABELS.remote.restart.description}
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel className="min-h-12 h-12 border-remote-border bg-remote-bg text-remote-fg hover:bg-remote-surface-hover hover:text-remote-fg">
+                {LABELS.remote.restart.cancel}
+              </AlertDialogCancel>
+              <AlertDialogAction
+                onClick={() => void handleAction({ type: 'reset' })}
+                className="min-h-12 h-12 bg-remote-btn-curtains text-remote-btn-curtains-fg hover:bg-remote-btn-curtains-hover"
+              >
+                {LABELS.remote.restart.confirm}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </main>
 
       <Toaster />

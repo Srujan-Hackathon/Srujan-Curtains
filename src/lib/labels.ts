@@ -56,6 +56,14 @@ export const LABELS = {
       next: 'Next',
       singlePage: 'All statements fit on one page',
     },
+    restart: {
+      button: 'Restart',
+      title: 'Restart curtains?',
+      description:
+        'This closes the stage curtains and resets to the start so you can open them again.',
+      cancel: 'Cancel',
+      confirm: 'Restart',
+    },
     errors: {
       bad_payload: 'Command failed or timed out. Check connection and try again.',
       too_early: 'Wait for the curtains to finish opening.',
