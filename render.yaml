@@ -3,8 +3,8 @@ services:
     name: srujan-curtains
     runtime: node
     plan: free
-    buildCommand: npx -y pnpm@11.23.0 install --frozen-lockfile && npx -y pnpm@11.23.0 build
-    startCommand: npm start
+    buildCommand: npx -y pnpm@11.23.0 install --frozen-lockfile --prod=false && npx -y pnpm@11.23.0 build
+    startCommand: node ./node_modules/tsx/dist/cli.mjs server/index.ts
     healthCheckPath: /healthz
     envVars:
       - key: TRUST_PROXY

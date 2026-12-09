@@ -13,6 +13,7 @@ import {
 } from '../shared/protocol.ts';
 import { AuthGuard, normalizeIp } from './auth.ts';
 import { loadCeremonyConfig, loadDotEnv, loadServerEnv } from './config.ts';
+import { handleHealthRequest } from './health.ts';
 import {
   applyAction,
   createInitialState,
@@ -157,9 +158,15 @@ export function createCeremonyServer(options: CeremonyServerOptions = {}) {
 
   const httpServer = http.createServer((req, res) => {
     if (req.url?.startsWith('/socket.io')) return;
-    if (req.url === '/healthz') {
-      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end('{"ok":true}');
+    if (
+      handleHealthRequest(req, res, {
+        getPhase: () => {
+          state = reconcileClock(state, Date.now());
+          return state.phase;
+        },
+        getStageCount: () => stageSockets.size,
+      })
+    ) {
       return;
     }
     serveStaticFile(distDir, req, res);
