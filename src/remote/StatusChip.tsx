@@ -8,6 +8,7 @@ export interface StatusChipProps {
   problemsReady: boolean;
   connected: boolean;
   stagesConnected: number;
+  pageLabel?: string;
 }
 
 function getPhaseLabel(phase: Phase | undefined, problemsReady: boolean): string {
@@ -26,6 +27,7 @@ export function StatusChip({
   problemsReady,
   connected,
   stagesConnected,
+  pageLabel,
 }: StatusChipProps) {
   const phaseLabel = getPhaseLabel(phase, problemsReady);
   const hasStage = stagesConnected > 0;
@@ -38,6 +40,15 @@ export function StatusChip({
       >
         {phaseLabel}
       </Badge>
+
+      {pageLabel ? (
+        <Badge
+          variant="outline"
+          className="border-remote-border bg-remote-surface text-remote-fg font-mono text-xs tracking-wider px-2.5 py-1"
+        >
+          {pageLabel}
+        </Badge>
+      ) : null}
 
       <Badge
         variant="outline"

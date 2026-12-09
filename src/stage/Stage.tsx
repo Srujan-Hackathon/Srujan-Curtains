@@ -68,7 +68,6 @@ export function Stage() {
     state,
     connected,
     hasConnectedOnce,
-    serverNow,
     progress,
     visibility,
     applyLocalOverride,
@@ -223,9 +222,7 @@ export function Stage() {
         progress={progress}
       />
 
-      {state?.phase === "problems" ? (
-        <StatementsOverlay state={state} serverNow={serverNow} />
-      ) : null}
+      {state?.phase === "problems" ? <StatementsOverlay state={state} /> : null}
 
       {use2DMode ? (
         fallbackCurtain

@@ -1,15 +1,10 @@
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
-import {
-  CURTAIN_OPEN_MS,
-  totalStatementPages,
-  type ClientState,
-} from '@shared/protocol';
+import { totalStatementPages, type ClientState } from '@shared/protocol';
 
 export interface StatementsOverlayProps {
   state: ClientState;
-  serverNow: number;
 }
 
 interface TrackStyle {
@@ -41,31 +36,25 @@ function getTrackStyle(track: string): TrackStyle {
   };
 }
 
-export function StatementsOverlay({ state, serverNow }: StatementsOverlayProps) {
+export function StatementsOverlay({ state }: StatementsOverlayProps) {
   const statements = state.statements;
   if (state.phase !== 'problems' || !statements || statements.length === 0) {
     return null;
   }
 
   const totalPages = totalStatementPages(statements.length, state.pageSize);
-  const autoOffset =
-    state.openStartAt !== null
-      ? Math.floor(
-          Math.max(0, serverNow - (state.openStartAt + CURTAIN_OPEN_MS)) /
-            (state.pageSeconds * 1000),
-        )
-      : 0;
-  const activePage = (state.page + autoOffset) % totalPages;
+  const activePage = state.page % totalPages;
   const startIndex = activePage * state.pageSize;
   const visibleStatements = statements.slice(startIndex, startIndex + state.pageSize);
 
-  const gridLayoutClass =
-    visibleStatements.length === 1
+  const count = visibleStatements.length;
+  const gridClass =
+    count === 1
       ? 'max-w-4xl grid-cols-1'
-      : visibleStatements.length > 4
+      : count > 4
         ? 'max-w-7xl grid-cols-1 md:grid-cols-2 xl:grid-cols-3'
         : 'max-w-7xl grid-cols-1 md:grid-cols-2';
-  const isDenseGrid = visibleStatements.length > 4;
+  const compactDensity = count > 4;
 
   return (
     <section
@@ -93,7 +82,7 @@ export function StatementsOverlay({ state, serverNow }: StatementsOverlayProps) 
         </Badge>
       </header>
 
-      <div className={cn('mx-auto my-auto grid w-full gap-6 py-6 lg:gap-8', gridLayoutClass)}>
+      <div className={cn('mx-auto my-auto grid w-full gap-6 py-6 lg:gap-8', gridClass)}>
         {visibleStatements.map((statement, idx) => {
           const itemNumber = String(startIndex + idx + 1).padStart(2, '0');
           const trackStyle = getTrackStyle(statement.track);
@@ -103,7 +92,7 @@ export function StatementsOverlay({ state, serverNow }: StatementsOverlayProps) 
               key={`${activePage}-${itemNumber}-${statement.title}`}
               className={cn(
                 'animate-in fade-in slide-in-from-bottom-2 duration-300 motion-reduce:animate-none gap-4 rounded-2xl border shadow-none',
-                isDenseGrid ? 'p-5 sm:p-6' : 'p-6 sm:p-7 lg:p-8',
+                compactDensity ? 'p-5 sm:p-6' : 'p-6 sm:p-7 lg:p-8',
                 trackStyle.card,
               )}
             >
@@ -131,9 +120,9 @@ export function StatementsOverlay({ state, serverNow }: StatementsOverlayProps) 
               <CardTitle
                 className={cn(
                   'font-display font-bold tracking-tight text-foreground',
-                  isDenseGrid
+                  compactDensity
                     ? 'text-lg sm:text-xl lg:text-2xl'
-                    : 'text-xl sm:text-2xl lg:text-3xl xl:text-4xl',
+                    : 'text-xl sm:text-2xl lg:text-3xl',
                 )}
               >
                 {statement.title}
@@ -143,10 +132,10 @@ export function StatementsOverlay({ state, serverNow }: StatementsOverlayProps) 
                 <p
                   title={statement.body}
                   className={cn(
-                    'line-clamp-4 leading-relaxed text-secondary-foreground',
-                    isDenseGrid
-                      ? 'text-sm sm:text-base lg:text-lg'
-                      : 'text-base sm:text-lg lg:text-xl xl:text-2xl',
+                    'leading-relaxed text-secondary-foreground',
+                    compactDensity
+                      ? 'line-clamp-4 text-sm sm:text-base lg:text-lg'
+                      : 'line-clamp-5 text-base sm:text-lg lg:text-xl',
                   )}
                 >
                   {statement.body}

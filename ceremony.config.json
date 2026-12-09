@@ -7,33 +7,78 @@
   "statements": [
     {
       "track": "T1 · AI",
-      "title": "AI-01 · Campus Resource Copilot",
-      "body": "Build an assistant that helps students locate lab availability, faculty office hours, and equipment booking windows using verified campus schedules."
-    },
-    {
-      "track": "T2 · IoT",
-      "title": "IoT-01 · Smart Classroom Energy Monitor",
-      "body": "Design a low-cost sensor node and dashboard to detect unoccupied rooms with active HVAC or lighting and alert facility teams."
-    },
-    {
-      "track": "T3 · Sustainability",
-      "title": "SUS-01 · Campus Waste & Compost Tracker",
-      "body": "Create a real-time weighing and segregation log for hostel dining halls to reduce daily food waste and track compost output."
+      "title": "AI-01 · Smart Student Helpdesk Chatbot",
+      "body": "Problem: Students often have difficulty finding information about admissions, fees, examinations, timetables and college activities. Task: Develop a chatbot that answers common student queries using college-provided information."
     },
     {
       "track": "T1 · AI",
-      "title": "AI-02 · Multilingual Lecture Summarizer",
-      "body": "Transcribe technical seminars and generate concise bilingual study notes with timestamped key formulas and references."
+      "title": "AI-02 · AI-Based Waste Classification",
+      "body": "Problem: People often struggle to identify the correct waste category for disposal. Task: Build an AI application that classifies uploaded waste images into categories such as paper, plastic, metal and organic waste."
     },
     {
-      "track": "T2 · IoT",
-      "title": "IoT-02 · Lab Safety & Air Quality Sentinel",
-      "body": "Monitor particulate matter, VOC levels, and temperature thresholds in chemistry and fabrication labs with instant threshold alerts."
+      "track": "T1 · AI",
+      "title": "AI-03 · Student Performance Prediction",
+      "body": "Problem: Students may not recognise declining academic performance until examinations. Task: Use sample attendance, internal marks and assignment scores to identify students who may need academic support."
+    },
+    {
+      "track": "T1 · AI",
+      "title": "AI-04 · Multilingual College Notice Assistant",
+      "body": "Problem: Students may find official notices difficult to understand because of language barriers or complex wording. Task: Develop a tool that simplifies notices and translates them into English, Hindi and Marathi."
+    },
+    {
+      "track": "T1 · AI",
+      "title": "AI-05 · Crop Disease Identification",
+      "body": "Problem: Farmers may not identify visible crop diseases at an early stage. Task: Create an application that analyses plant-leaf photographs, identifies likely diseases and provides basic advisory from an approved information source."
     },
     {
       "track": "T3 · Sustainability",
-      "title": "SUS-02 · Rainwater Harvesting Telemetry",
-      "body": "Track rooftop catchment tank levels, filtration status, and daily non-potable water reuse across campus buildings."
+      "title": "SUS-01 · Smart Waste Segregation System",
+      "body": "Problem: Mixed waste makes recycling difficult and increases landfill waste. Task: Develop a simple application that guides users to segregate waste into wet, dry, e-waste and hazardous categories."
+    },
+    {
+      "track": "T3 · Sustainability",
+      "title": "SUS-02 · Water Leakage and Wastage Reporting",
+      "body": "Problem: Water leakage in colleges and residential buildings often remains unnoticed. Task: Build a platform to report leaks, record water wastage and track the status of repair requests."
+    },
+    {
+      "track": "T3 · Sustainability",
+      "title": "SUS-03 · Campus Energy-Saving Planner",
+      "body": "Problem: Unnecessary use of lights, fans and air conditioners increases electricity consumption. Task: Create a dashboard that analyses sample electricity usage and suggests ways to reduce energy consumption."
+    },
+    {
+      "track": "T3 · Sustainability",
+      "title": "SUS-04 · Local Air Quality Awareness System",
+      "body": "Problem: Citizens may not know when local air pollution levels are unhealthy. Task: Develop a dashboard that displays air-quality data, identifies pollution trends and provides general precautionary guidance."
+    },
+    {
+      "track": "T3 · Sustainability",
+      "title": "SUS-05 · Personal Carbon Footprint Calculator",
+      "body": "Problem: People often lack awareness of the environmental impact of their daily activities. Task: Build a calculator that estimates carbon emissions from electricity use, transport and other selected activities and recommends ways to reduce them."
+    },
+    {
+      "track": "T2 · IoT",
+      "title": "IoT-01 · Smart Dustbin Monitoring",
+      "body": "Problem: Waste collection teams may not know when dustbins are full. Task: Use an ultrasonic sensor and a microcontroller to measure the fill level and display an alert when the bin needs collection."
+    },
+    {
+      "track": "T2 · IoT",
+      "title": "IoT-02 · Smart Plant Watering System",
+      "body": "Problem: Plants may receive too much or too little water due to irregular manual watering. Task: Use a soil-moisture sensor to activate a small water pump when the soil becomes too dry."
+    },
+    {
+      "track": "T2 · IoT",
+      "title": "IoT-03 · Smart Classroom Environment Monitor",
+      "body": "Problem: High temperatures and humidity can make classrooms uncomfortable. Task: Measure classroom temperature and humidity using sensors and display readings with threshold-based alerts."
+    },
+    {
+      "track": "T2 · IoT",
+      "title": "IoT-04 · Smart Water Tank Level Controller",
+      "body": "Problem: Water tanks may overflow or run empty because water levels are not monitored continuously. Task: Measure the tank's water level and provide alerts or automatically control a pump when configured thresholds are reached."
+    },
+    {
+      "track": "T2 · IoT",
+      "title": "IoT-05 · Smart Streetlight System",
+      "body": "Problem: Streetlights consume electricity when full illumination is unnecessary. Task: Use a light sensor and a motion sensor to adjust LED brightness according to ambient light and nearby movement."
     }
   ]
 }

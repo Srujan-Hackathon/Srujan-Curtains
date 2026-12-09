@@ -157,6 +157,11 @@ export function createCeremonyServer(options: CeremonyServerOptions = {}) {
 
   const httpServer = http.createServer((req, res) => {
     if (req.url?.startsWith('/socket.io')) return;
+    if (req.url === '/healthz') {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end('{"ok":true}');
+      return;
+    }
     serveStaticFile(distDir, req, res);
   });
 

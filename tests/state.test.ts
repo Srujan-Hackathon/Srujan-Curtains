@@ -12,6 +12,7 @@ import {
   type CeremonyConfig,
 } from '../shared/protocol.ts';
 import { AuthGuard } from '../server/auth.ts';
+import { loadCeremonyConfig } from '../server/config.ts';
 import {
   applyAction,
   createInitialState,
@@ -227,5 +228,11 @@ describe('statement paging and config bounds', () => {
       statements: Array.from({ length: 31 }, (_, i) => mkStmt(i)),
     });
     expect(tooMany.success).toBe(false);
+  });
+
+  it('loads and validates the live ceremony.config.json with 15 statements across 4 pages', () => {
+    const cfg = loadCeremonyConfig();
+    expect(cfg.statements).toHaveLength(15);
+    expect(totalStatementPages(cfg.statements.length, cfg.pageSize)).toBe(4);
   });
 });

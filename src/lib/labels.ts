@@ -51,6 +51,11 @@ export const LABELS = {
       ready: 'Tap to reveal problem cards on stage',
       shown: 'Problem statements shown',
     },
+    paging: {
+      back: 'Back',
+      next: 'Next',
+      singlePage: 'All statements fit on one page',
+    },
     errors: {
       bad_payload: 'Command failed or timed out. Check connection and try again.',
       too_early: 'Wait for the curtains to finish opening.',

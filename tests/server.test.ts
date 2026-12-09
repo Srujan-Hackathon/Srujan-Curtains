@@ -35,14 +35,16 @@ describe('server HTTP and Socket.IO integration', () => {
     await server.close();
   });
 
-  it('serves / and /admin SPA routes while blocking ceremony.config.json and .env', async () => {
+  it('serves / and /admin SPA routes and /healthz while blocking ceremony.config.json and .env', async () => {
     const rRoot = await fetch(`http://127.0.0.1:${port}/`);
     const rAdmin = await fetch(`http://127.0.0.1:${port}/admin`);
+    const rHealth = await fetch(`http://127.0.0.1:${port}/healthz`);
     const rCfg = await fetch(`http://127.0.0.1:${port}/ceremony.config.json`);
     const rEnv = await fetch(`http://127.0.0.1:${port}/.env`);
 
     expect(rRoot.status).toBe(200);
     expect(rAdmin.status).toBe(200);
+    expect(rHealth.status).toBe(200);
     expect(rCfg.status).toBe(404);
     expect(rEnv.status).toBe(404);
   });

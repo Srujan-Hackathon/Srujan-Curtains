@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react';
-import { WifiOff } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Loader2, WifiOff } from 'lucide-react';
 import { toast } from 'sonner';
-import type { Action, ActionErrorCode } from '@shared/protocol';
+import {
+  totalStatementPages,
+  type Action,
+  type ActionErrorCode,
+} from '@shared/protocol';
+import { Button } from '@/components/ui/button';
 import { Toaster } from '@/components/ui/sonner';
 import { LABELS } from '@/lib/labels';
 import { useCeremony } from '@/lib/socket';
@@ -112,6 +117,18 @@ export function Remote() {
     problemsHelper = LABELS.remote.problems.ready;
   }
 
+  const totalPages =
+    phase === 'problems' && state?.statements
+      ? totalStatementPages(state.statements.length, state.pageSize)
+      : 1;
+  const activePage = phase === 'problems' && state ? (state.page % totalPages) + 1 : 1;
+  const pageLabel = phase === 'problems' ? `Page ${activePage} / ${totalPages}` : undefined;
+  const pagingEnabled =
+    connected &&
+    pendingAction === null &&
+    phase === 'problems' &&
+    totalPages > 1;
+
   return (
     <div className="min-h-dvh bg-remote-bg text-remote-fg flex flex-col">
       <header className="px-4 pt-4 pb-3 border-b border-remote-border flex flex-col gap-3">
@@ -123,6 +140,7 @@ export function Remote() {
           problemsReady={problemsReady}
           connected={connected}
           stagesConnected={stagesConnected}
+          pageLabel={pageLabel}
         />
       </header>
 
@@ -159,6 +177,38 @@ export function Remote() {
           disabled={problemsDisabled}
           onClick={() => void handleAction({ type: 'show_problems' })}
         />
+
+        <div className="grid grid-cols-2 gap-3 pt-1">
+          <Button
+            type="button"
+            disabled={!pagingEnabled}
+            aria-busy={pendingAction === 'page_prev' || undefined}
+            onClick={() => void handleAction({ type: 'page_prev' })}
+            className="min-h-16 h-16 rounded-2xl border border-remote-border bg-remote-surface px-4 text-lg font-semibold text-remote-fg hover:bg-remote-surface-hover focus-visible:ring-2 focus-visible:ring-remote-ring focus-visible:ring-offset-2 focus-visible:ring-offset-remote-bg disabled:opacity-40 disabled:pointer-events-none"
+          >
+            {pendingAction === 'page_prev' ? (
+              <Loader2 className="size-5 animate-spin" aria-hidden="true" />
+            ) : (
+              <ChevronLeft className="size-5" aria-hidden="true" />
+            )}
+            <span>{LABELS.remote.paging.back}</span>
+          </Button>
+
+          <Button
+            type="button"
+            disabled={!pagingEnabled}
+            aria-busy={pendingAction === 'page_next' || undefined}
+            onClick={() => void handleAction({ type: 'page_next' })}
+            className="min-h-16 h-16 rounded-2xl border border-remote-border bg-remote-surface px-4 text-lg font-semibold text-remote-fg hover:bg-remote-surface-hover focus-visible:ring-2 focus-visible:ring-remote-ring focus-visible:ring-offset-2 focus-visible:ring-offset-remote-bg disabled:opacity-40 disabled:pointer-events-none"
+          >
+            <span>{LABELS.remote.paging.next}</span>
+            {pendingAction === 'page_next' ? (
+              <Loader2 className="size-5 animate-spin" aria-hidden="true" />
+            ) : (
+              <ChevronRight className="size-5" aria-hidden="true" />
+            )}
+          </Button>
+        </div>
       </main>
 
       <Toaster />

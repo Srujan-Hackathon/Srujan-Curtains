@@ -97,10 +97,11 @@ export function useCeremony(options: UseCeremonyOptions): UseCeremonyResult {
     let active = true;
     hasSyncedRef.current = false;
 
-    const socket = io({
-      auth: role === 'admin' ? { role: 'admin', passcode } : { role: 'stage' },
-      autoConnect: true,
-    });
+    const socketUrl = import.meta.env.VITE_SOCKET_URL?.trim();
+    const auth = role === 'admin' ? { role: 'admin', passcode } : { role: 'stage' };
+    const socket = socketUrl
+      ? io(socketUrl, { auth, autoConnect: true })
+      : io({ auth, autoConnect: true });
     socketRef.current = socket;
 
     socket.on('connect', () => {
@@ -185,12 +186,7 @@ export function useCeremony(options: UseCeremonyOptions): UseCeremonyResult {
     if (!state) return;
 
     if (state.phase === 'problems') {
-      const intervalId = window.setInterval(() => {
-        setServerNow(getServerNow(offsetRef.current));
-      }, 1000);
-      return () => {
-        window.clearInterval(intervalId);
-      };
+      return;
     }
 
     const now = getServerNow(offsetRef.current);
